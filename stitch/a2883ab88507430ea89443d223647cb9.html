@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SignalSwitch Lite - Gameplay</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#e2e2e8",
+                        "surface": "#111318",
+                        "on-error": "#690005",
+                        "secondary-container": "#0266ff",
+                        "on-surface": "#e2e2e8",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1a1c20",
+                        "inverse-primary": "#006970",
+                        "primary-fixed": "#7df4ff",
+                        "outline": "#849495",
+                        "on-secondary-fixed": "#001849",
+                        "surface-bright": "#37393e",
+                        "on-tertiary-container": "#7d5800",
+                        "on-tertiary-fixed-variant": "#5e4200",
+                        "tertiary-container": "#ffd386",
+                        "on-tertiary": "#412d00",
+                        "on-secondary-container": "#f9f7ff",
+                        "on-background": "#e2e2e8",
+                        "on-tertiary-fixed": "#271900",
+                        "surface-container-high": "#282a2e",
+                        "surface-variant": "#333539",
+                        "on-primary-fixed-variant": "#004f54",
+                        "surface-container-highest": "#333539",
+                        "inverse-on-surface": "#2f3035",
+                        "on-secondary-fixed-variant": "#003fa4",
+                        "tertiary-fixed": "#ffdea8",
+                        "tertiary-fixed-dim": "#ffba20",
+                        "background": "#111318",
+                        "on-surface-variant": "#b9cacb",
+                        "secondary-fixed": "#dae1ff",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "secondary": "#b3c5ff",
+                        "primary": "#dbfcff",
+                        "surface-container-lowest": "#0c0e12",
+                        "on-primary-container": "#006970",
+                        "surface-tint": "#00dbe9",
+                        "surface-container": "#1e2024",
+                        "on-secondary": "#002b75",
+                        "outline-variant": "#3b494b",
+                        "primary-container": "#00f0ff",
+                        "on-primary-fixed": "#002022",
+                        "primary-fixed-dim": "#00dbe9",
+                        "tertiary": "#fff4e8",
+                        "on-primary": "#00363a",
+                        "surface-dim": "#111318",
+                        "error": "#ffb4ab"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "packet-size": "32px",
+                        "container-padding": "24px",
+                        "grid-unit": "4px",
+                        "lane-width": "80px",
+                        "gutter": "16px",
+                        "junction-gap": "1rem"
+                    },
+                    fontFamily: {
+                        "headline-sm": ["Sora"],
+                        "data-mono": ["JetBrains Mono"],
+                        "display-game": ["Sora"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Sora"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    fontSize: {
+                        "headline-sm": ["20px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-game": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .scanlines {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.15));
+            background-size: 100% 4px;
+        }
+        .glow-primary {
+            box-shadow: 0 0 12px 0 var(--tw-shadow-color);
+        }
+        .glow-text {
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(800px); } /* arbitrary large number for full lane */
+        }
+        .animate-fall {
+            animation: fall 3s linear infinite;
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 8px 0 rgba(0, 240, 255, 0.5); border-color: rgba(0, 240, 255, 0.5); }
+            50% { box-shadow: 0 0 20px 2px rgba(0, 240, 255, 0.9); border-color: rgba(0, 240, 255, 1); }
+        }
+    </style>
+</head>
+<body class="bg-[#050608] text-on-surface min-h-screen overflow-hidden font-body-md select-none">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding h-packet-size bg-surface/80 backdrop-blur-md border-b-2 border-primary/20">
+<div class="font-headline-sm text-headline-sm font-bold text-primary-container tracking-tighter">
+            SIGNAL_SWITCH_LITE
+        </div>
+<div class="flex items-center gap-gutter">
+<button class="text-primary hover:text-primary-container hover:shadow-[0_0_8px_rgba(0,240,255,0.5)] transition-all">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button class="text-primary hover:text-primary-container hover:shadow-[0_0_8px_rgba(0,240,255,0.5)] transition-all">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full z-40 flex flex-col py-8 w-lane-width border-r border-primary/20 bg-surface-container pt-[calc(32px+24px)]">
+<!-- Node Header -->
+<div class="flex flex-col items-center mb-8 gap-2">
+<div class="w-10 h-10 rounded-full border border-primary/50 flex items-center justify-center bg-surface">
+<span class="material-symbols-outlined text-primary text-[20px]">hub</span>
+</div>
+<div class="text-center flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-primary">NODE_01</span>
+<span class="font-label-caps text-[8px] text-primary/60">SYSTEM_ACTIVE</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-4 flex-1 items-center w-full">
+<button class="w-full flex flex-col items-center justify-center py-3 text-on-surface-variant opacity-60 hover:bg-primary/5 hover:text-primary transition-colors gap-1 border-l-4 border-transparent">
+<span class="material-symbols-outlined text-[24px]">grid_view</span>
+<span class="font-label-caps text-[10px]">DASHBOARD</span>
+</button>
+<button class="w-full flex flex-col items-center justify-center py-3 text-on-surface-variant opacity-60 hover:bg-primary/5 hover:text-primary transition-colors gap-1 border-l-4 border-transparent">
+<span class="material-symbols-outlined text-[24px]">analytics</span>
+<span class="font-label-caps text-[10px]">DIAGNOSTICS</span>
+</button>
+<!-- Playing state: no active tabs to focus on canvas -->
+<button class="w-full flex flex-col items-center justify-center py-3 text-on-surface-variant opacity-60 hover:bg-primary/5 hover:text-primary transition-colors gap-1 border-l-4 border-transparent">
+<span class="material-symbols-outlined text-[24px]">settings_input_component</span>
+<span class="font-label-caps text-[10px]">PROTOCOLS</span>
+</button>
+</div>
+<!-- EXIT Action -->
+<button class="w-full flex flex-col items-center justify-center py-4 text-error opacity-80 hover:bg-error/10 hover:opacity-100 transition-colors gap-1 border-t border-primary/10 mt-auto">
+<span class="material-symbols-outlined text-[24px]">power_settings_new</span>
+<span class="font-label-caps text-[10px]">EXIT</span>
+</button>
+</nav>
+<!-- Main Gameplay Canvas -->
+<main class="ml-lane-width mt-packet-size h-[calc(100vh-32px)] relative bg-[#050608] scanlines overflow-hidden flex justify-center">
+<!-- HUD Panel (Glassmorphism) -->
+<div class="absolute top-container-padding right-container-padding w-48 bg-surface/20 backdrop-blur-xl border border-primary/30 p-4 rounded-DEFAULT z-30 flex flex-col gap-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
+<!-- Score & Level -->
+<div class="flex justify-between items-start border-b border-primary/20 pb-2">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-primary/70">SCORE</span>
+<span class="font-data-mono text-headline-sm text-primary-fixed glow-text">042,980</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-[10px] text-surface-tint border border-surface-tint/50 px-1 rounded-sm bg-surface-tint/10">PHASE 04</span>
+</div>
+</div>
+<!-- Combo & Lives -->
+<div class="flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-tertiary-fixed-dim">COMBO</span>
+<span class="font-headline-sm text-headline-sm text-tertiary-fixed-dim">x5</span>
+</div>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-error/30">favorite</span>
+</div>
+</div>
+</div>
+<!-- Playfield Lanes -->
+<div class="relative h-full flex gap-[1px] bg-primary/10 w-[242px] border-x border-primary/20">
+<!-- Lane 1 -->
+<div class="w-[80px] h-full relative bg-gradient-to-b from-transparent to-primary/5 border-r border-primary/10">
+<!-- Packet -->
+<div class="absolute top-[20%] left-1/2 -translate-x-1/2 w-packet-size h-packet-size border-2 border-primary bg-primary/20 shadow-primary glow-primary flex items-center justify-center animate-fall">
+<span class="material-symbols-outlined text-primary text-[20px]">bolt</span>
+</div>
+<!-- Junction Node -->
+<div class="absolute bottom-24 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full border-2 border-primary/50 flex items-center justify-center bg-surface z-10">
+<div class="w-8 h-8 rounded-full border border-primary animate-pulse-glow"></div>
+</div>
+</div>
+<!-- Lane 2 -->
+<div class="w-[80px] h-full relative bg-gradient-to-b from-transparent to-primary/5 border-r border-primary/10">
+<!-- Packet (Priority) -->
+<div class="absolute top-[50%] left-1/2 -translate-x-1/2 w-packet-size h-packet-size border-2 border-tertiary-fixed-dim bg-tertiary-fixed-dim/20 shadow-[0_0_12px_#ffba20] flex items-center justify-center animate-fall" style="animation-duration: 2.5s; animation-delay: 0.5s;">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[20px]">warning</span>
+</div>
+<!-- Junction Node -->
+<div class="absolute bottom-24 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full border-2 border-primary/50 flex items-center justify-center bg-surface z-10">
+<div class="w-8 h-8 rounded-full border border-primary"></div>
+</div>
+</div>
+<!-- Lane 3 -->
+<div class="w-[80px] h-full relative bg-gradient-to-b from-transparent to-primary/5">
+<!-- Packet -->
+<div class="absolute top-[10%] left-1/2 -translate-x-1/2 w-packet-size h-packet-size border-2 border-primary bg-primary/20 shadow-primary glow-primary flex items-center justify-center animate-fall" style="animation-duration: 3.2s; animation-delay: 1.2s;">
+<span class="material-symbols-outlined text-primary text-[20px]">data_object</span>
+</div>
+<!-- Junction Node -->
+<div class="absolute bottom-24 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full border-2 border-primary/50 flex items-center justify-center bg-surface z-10">
+<div class="w-8 h-8 rounded-full border border-primary"></div>
+</div>
+</div>
+<!-- Target Line Across Lanes -->
+<div class="absolute bottom-30 w-full h-[2px] bg-primary/30 shadow-[0_0_8px_rgba(0,240,255,0.4)] z-0 pointer-events-none"></div>
+</div>
+<!-- Tactical Overlay (Pause State) -->
+<!-- Toggle 'hidden' class via JS to show/hide -->
+<div class="absolute inset-0 z-40 bg-[#050608]/80 backdrop-blur-md flex flex-col items-center justify-center gap-8" id="pause-overlay">
+<div class="text-center flex flex-col items-center gap-2">
+<span class="font-data-mono text-label-caps text-error border border-error px-2 py-1 bg-error/10 tracking-widest">SYSTEM INTERRUPT</span>
+<h1 class="font-display-game text-display-game text-primary glow-text uppercase tracking-tight">Signal Paused</h1>
+</div>
+<div class="flex flex-col gap-4 w-64">
+<!-- Primary Action Button -->
+<button class="group relative w-full bg-primary py-3 px-6 rounded-DEFAULT flex items-center justify-center gap-2 overflow-hidden shadow-[0_0_16px_rgba(0,240,255,0.4)] hover:shadow-[0_0_24px_rgba(0,240,255,0.8)] transition-all" onclick="togglePause()">
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform"></div>
+<span class="material-symbols-outlined text-on-primary text-[24px] relative z-10" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span class="font-data-mono text-data-mono text-on-primary font-bold relative z-10">RESUME SIGNAL</span>
+</button>
+<!-- Secondary Action Button -->
+<button class="w-full border border-primary/50 bg-surface/50 backdrop-blur-sm py-3 px-6 rounded-DEFAULT flex items-center justify-center gap-2 text-primary hover:bg-primary/10 hover:border-primary transition-all">
+<span class="material-symbols-outlined text-[20px]">replay</span>
+<span class="font-data-mono text-data-mono">RESTART</span>
+</button>
+</div>
+<div class="mt-8 flex items-center gap-2 text-on-surface-variant/50">
+<span class="font-label-caps text-[10px]">PRESS</span>
+<kbd class="font-data-mono text-[12px] border border-on-surface-variant/30 px-2 py-0.5 rounded-sm bg-surface">ESC</kbd>
+<span class="font-label-caps text-[10px]">TO TOGGLE</span>
+</div>
+</div>
+</main>
+<script>
+        // Simple toggle for the pause overlay for demonstration
+        function togglePause() {
+            const overlay = document.getElementById('pause-overlay');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Listen for ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                togglePause();
+            }
+        });
+    </script>
+</body></html>

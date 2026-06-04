@@ -1,0 +1,24 @@
+[
+  {
+    "screenId": "a2883ab88507430ea89443d223647cb9",
+    "title": "Gameplay - SignalSwitch Lite",
+    "htmlFile": "a2883ab88507430ea89443d223647cb9.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sX2ZmY2E1MjU0MzhhNzRjODhiNjI1OTkzNDUxMDNkOGQ3EgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxMzcyODg5NTczMTI5NzcyODA5Nw&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/signalswitch-lite-20f87b75/stitch/a2883ab88507430ea89443d223647cb9.html",
+    "surfaceIds": [
+      "SURF_GAMEPLAY"
+    ]
+  },
+  {
+    "screenId": "cdd746aca4504d7fb4fc1c8175cb447a",
+    "title": "Game Settings - SignalSwitch Lite",
+    "htmlFile": "cdd746aca4504d7fb4fc1c8175cb447a.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzA4MzgwYTcyYzZhYzQ0NjE4Mjg3ZTA2YTdmNmRhOGM3EgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxMzcyODg5NTczMTI5NzcyODA5Nw&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/signalswitch-lite-20f87b75/stitch/cdd746aca4504d7fb4fc1c8175cb447a.html",
+    "surfaceIds": [
+      "SURF_GAME_SETTINGS"
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "screenId": "a2883ab88507430ea89443d223647cb9",
+    "name": "Gameplay - SignalSwitch Lite",
+    "type": "game",
+    "description": "Gameplay - SignalSwitch Lite screen",
+    "surfaceIds": [
+      "SURF_GAMEPLAY"
+    ]
+  },
+  {
+    "screenId": "cdd746aca4504d7fb4fc1c8175cb447a",
+    "name": "Game Settings - SignalSwitch Lite",
+    "type": "settings",
+    "description": "Game Settings - SignalSwitch Lite screen",
+    "surfaceIds": [
+      "SURF_GAME_SETTINGS"
+    ]
+  }
+]
